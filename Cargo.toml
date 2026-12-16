@@ -3,6 +3,22 @@ name = "blaze"
 version = "0.1.0"
 edition = "2024"
 [dependencies]
+micromath = "2.1"
 
 [lib]
 crate-type = ["staticlib"]
+
+[build-dependencies]
+cbindgen = "0.29.4"
+
+[config.release]
+panic = "abort"
+
+[config.debug]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+
+[profile.dev]
+panic = "abort"
