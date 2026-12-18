@@ -40,7 +40,7 @@ impl CommandSet {
 
     pub fn parse(&mut self) {
         let mut index = 0;
-        let Ok(script) = (bytes_to_str(self.script_data, self.script_length)) else {
+        let Ok(script) = bytes_to_str(self.script_data, self.script_length) else {
             return;
         };
 
@@ -83,7 +83,7 @@ pub extern "C" fn init_command_set(script_data: *const u8, script_length: usize,
     if script_data.is_null() {
         return false;
     } else {
-        let Ok(_) = (unsafe { bytes_to_str(script_data, script_length) }) else {
+        let Ok(_) = bytes_to_str(script_data, script_length) else {
             return false;
         };
         *cs = CommandSet::new(script_data, script_length);

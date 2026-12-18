@@ -1,6 +1,5 @@
 use crate::command::CommandSet;
 use crate::hardware::HardwareState;
-use crate::utils::bytes_to_str;
 use micromath::F32Ext;
 
 fn operation_is(operation: *const u8, expected: &[u8]) -> bool {

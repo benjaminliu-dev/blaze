@@ -26,5 +26,10 @@ int main(void) {
     std::cout << hardware_state.x << std::endl;
     std::cout << hardware_state.y << std::endl;
     std::cout << hardware_state.heading << std::endl;
+    std::cout << command_set.script_data << std::endl;
+    std::cout << executor.name << std::endl;
+    std::cout << executor.current_command_index << std::endl;
+    std::cout << executor.command_set_length << std::endl;
+    std::cout << executor.is_running << std::endl;
     return EXIT_SUCCESS;
 }

@@ -22,3 +22,6 @@ panic = "abort"
 
 [profile.dev]
 panic = "abort"
+
+[dev-dependencies]
+dhat = "0.3"
