@@ -20,11 +20,16 @@ jobs:
               with:
                   toolchain: nightly
                   override: true
-            - name: Install vex toolchain
-              run: rustup target add thumbv7a-vex-v5
+            - name: Setup Nightly
+              run: rustup component add rust-src --toolchain nightly
             - name: Build
               run: cargo build --verbose
             - name: Run tests
               run: cargo test --verbose
             - name: Package
               run: bash package.sh ${{ github.run_id }}
+            - name: Upload artifact
+              uses: actions/upload-artifact@v3
+              with:
+                  name: blaze-package-${{ github.run_id }}
+                  path: package-${{ github.run_id }}.zip
